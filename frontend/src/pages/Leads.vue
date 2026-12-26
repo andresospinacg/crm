@@ -114,9 +114,11 @@
         </div>
         <div
           v-else-if="getRow(itemName, titleField).label"
-          class="truncate text-base"
+          class="min-w-0 text-base font-semibold"
         >
-          {{ getRow(itemName, titleField).label }}
+          <CopyText :text="String(getRow(itemName, titleField).label)">
+            {{ getRow(itemName, titleField).label }}
+          </CopyText>
         </div>
         <div v-else class="text-ink-gray-4">{{ __('No Title') }}</div>
       </div>
@@ -192,8 +194,10 @@
             size="xs"
           />
         </div>
-        <div v-else class="truncate text-base">
-          {{ getRow(itemName, fieldName).label }}
+        <div v-else class="min-w-0 text-base">
+          <CopyText :text="String(getRow(itemName, fieldName).label)">
+            {{ getRow(itemName, fieldName).label }}
+          </CopyText>
         </div>
       </div>
     </template>
@@ -287,6 +291,7 @@ import LeadsListView from '@/components/ListViews/LeadsListView.vue'
 import EmptyState from '@/components/ListViews/EmptyState.vue'
 import KanbanView from '@/components/Kanban/KanbanView.vue'
 import KanbanActivityCounts from '@/components/Kanban/KanbanActivityCounts.vue'
+import CopyText from '@/components/Kanban/CopyText.vue'
 import LeadModal from '@/components/Modals/LeadModal.vue'
 import ViewControls from '@/components/ViewControls.vue'
 import { useBriefFilter } from '@/composables/briefFilter'

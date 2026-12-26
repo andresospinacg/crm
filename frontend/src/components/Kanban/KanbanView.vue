@@ -11,9 +11,13 @@
       <template #item="{ element: column }">
         <div
           v-if="!column.column.delete"
-          class="flex flex-col gap-2.5 min-w-72 w-72 hover:bg-surface-gray-2 rounded-6 p-2.5"
+          class="flex flex-col min-w-72 w-72 mx-1 rounded-xl overflow-hidden border shadow-sm"
+          :class="kanbanColor(column.column.color).body"
         >
-          <div class="flex gap-2 items-center group justify-between">
+          <div
+            class="flex gap-2 items-center group justify-between px-3 py-2.5"
+            :class="kanbanColor(column.column.color).header"
+          >
             <div class="flex items-center text-base">
               <Popover bare>
                 <template #trigger>
@@ -49,7 +53,13 @@
                   </div>
                 </template>
               </Popover>
-              <div class="text-ink-gray-9">{{ column.column.name }}</div>
+              <div class="font-semibold">{{ column.column.name }}</div>
+              <span
+                class="ml-2 rounded-full px-2 py-0.5 text-xs font-medium"
+                :class="kanbanColor(column.column.color).badge"
+              >
+                {{ column.column.all_count ?? column.column.count }}
+              </span>
             </div>
             <div class="flex">
               <Dropdown :options="actions(column)">
@@ -68,7 +78,7 @@
               />
             </div>
           </div>
-          <div class="overflow-y-auto flex flex-col gap-2 h-full">
+          <div class="overflow-y-auto flex flex-col gap-2 h-full p-2.5">
             <Draggable
               :list="column.data"
               group="fields"
@@ -80,7 +90,8 @@
             >
               <template #item="{ element: fields }">
                 <div
-                  class="relative pt-3 px-3.5 pb-2.5 rounded-6 border bg-surface-base text-base flex flex-col text-ink-gray-9"
+                  class="relative pt-3 px-3.5 pb-2.5 rounded-lg border border-l-4 bg-surface-white shadow-sm transition-shadow hover:shadow-md text-base flex flex-col text-ink-gray-9"
+                  :class="kanbanColor(column.column.color).accent"
                   :data-name="fields.name"
                   @click="options.onClick && options.onClick(fields)"
                 >
@@ -88,7 +99,7 @@
                   <router-link
                     v-if="options.getRoute"
                     :to="options.getRoute(fields)"
-                    class="absolute inset-0 rounded-6 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4"
+                    class="absolute inset-0 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-outline-gray-4"
                     :aria-label="fields[titleField] || __('No Title')"
                   />
                   <!-- clicks fall through to the card link; only tooltip triggers take hover -->
@@ -190,6 +201,7 @@
 import RefreshIcon from '@/components/Icons/RefreshIcon.vue'
 import IndicatorIcon from '@/components/Icons/IndicatorIcon.vue'
 import { isTouchScreenDevice, colors, parseColor } from '@/utils'
+import { kanbanColor } from './kanbanColors'
 import Draggable from 'vuedraggable'
 import { Combobox, Dropdown, Popover } from 'frappe-ui'
 import { computed } from 'vue'
